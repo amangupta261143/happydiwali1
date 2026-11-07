@@ -14,6 +14,31 @@
         "properties": {}
       }
     },
+    "project.song_playback_error": {
+      "event_schema_version": 1,
+      "description": "Playback fails because the browser blocks it, the play request fails, or the audio reports a media error; repeated notifications for the same failure are excluded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "enum": [
+              "blocked",
+              "play_failed",
+              "media_error"
+            ]
+          }
+        }
+      }
+    },
     "project.song_started": {
       "event_schema_version": 1,
       "description": "Audio begins playing successfully, including resumes, excluding buffering recovery and automatic loops.",
