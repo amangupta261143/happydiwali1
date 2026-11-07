@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Diwali!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@1,500&display=swap">
+<style>
+:root{--bg:#12030a;--cream:#ffe9b0;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--cream)}
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.8rem,3vh,1.8rem);padding:2rem 1rem;background:radial-gradient(ellipse at 50% 28%,#5c1030 0%,#2a0716 46%,#12030a 100%)}
+
+/* ---------- title ---------- */
+.title-wrap{position:relative;display:flex;flex-direction:column;align-items:center;padding:1rem 1.4rem;animation:zoomIn 1.4s cubic-bezier(.16,1,.3,1) .1s both}
+#fx{position:absolute;inset:-25% -15%;width:130%;height:150%;pointer-events:none;z-index:0}
+.halo{position:absolute;inset:5% -8%;background:radial-gradient(closest-side,rgba(255,140,0,.38),transparent 72%);filter:blur(18px);z-index:0;animation:halo 4s ease-in-out infinite alternate}
+.float{position:relative;z-index:1;animation:float 6s ease-in-out infinite,glow 3.2s ease-in-out infinite}
+h1{margin:0;display:flex;flex-direction:column;align-items:center}
+.row{display:flex;align-items:center;justify-content:center;gap:.25em}
+.emo{font-size:clamp(1.6rem,7vw,4rem);filter:drop-shadow(0 0 10px #ffb000);animation:bob 3s ease-in-out infinite}
+.emo.b{animation-delay:-1.5s}
+.word{display:block;font-family:'Cinzel Decorative',Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(2.4rem,11.5vw,7rem);line-height:1.1;letter-spacing:.03em;white-space:nowrap;--sa:.6}
+.diwali{--sa:1}
+.l{display:inline-block;position:relative;animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) + var(--i)*.13s)}
+.diwali .l{animation-name:glowin;animation-duration:1.2s}
+.l::before{content:attr(data-l);position:absolute;left:0;top:0;color:#5a2a00;z-index:0;
+text-shadow:0 .012em #c77700,0 .024em #b36a00,0 .036em #9f5e00,0 .048em #8b5200,0 .06em #774600,0 .072em #633b00,0 .084em #4f2f00,0 .1em #3f2400,0 .16em .18em rgba(0,0,0,.55)}
+.l i{position:relative;z-index:1;font-style:normal;color:transparent;-webkit-text-fill-color:transparent;
+background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,var(--sa)) 50%,transparent 60%) 100% 0/250% 100% no-repeat,linear-gradient(180deg,#fff4b8 0%,#ffd84a 32%,#ffb000 58%,#ff7a00 82%,#ffc94d 100%);
+-webkit-background-clip:text;background-clip:text;
+animation:shimmer 5s linear infinite;animation-delay:calc(var(--d) + 1.4s + var(--i)*.14s)}
+.star{position:absolute;z-index:3;pointer-events:none;color:#ffe27a;text-shadow:0 0 8px #ffb000,0 0 16px #ff7a00;transform:translate(-50%,-50%);animation:twinkle ease-in-out infinite}
+.tag{margin:0;max-width:34ch;text-align:center;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(1.05rem,3.8vw,1.7rem);line-height:1.4;color:var(--cream);text-shadow:0 0 12px rgba(255,170,0,.7),0 2px 6px rgba(0,0,0,.6);animation:fadeUp 1.4s ease 3.2s both}
+
+/* ---------- rangoli ---------- */
+.rangoli{width:min(70vw,36vh,360px);height:auto;filter:drop-shadow(0 0 14px rgba(255,100,0,.5));animation:zoomIn 1.6s cubic-bezier(.16,1,.3,1) .9s both}
+
+#fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(#fw){position:relative;z-index:1}
+.kicker{margin:0;font-size:clamp(.9rem,3vw,1.3rem);letter-spacing:.3em;text-transform:uppercase;text-align:center;color:#ffd36b;text-shadow:0 0 10px rgba(255,150,0,.8);animation:fadeUp 1.2s ease .2s both}
+.wish{margin:0;min-height:2.8em;max-width:36ch;text-align:center;font-size:clamp(.95rem,3.2vw,1.15rem);color:#ffd9a0;transition:opacity .6s,transform .6s}
+.wish.out{opacity:0;transform:translateY(8px)}
+.diyas{display:flex;gap:clamp(.8rem,4vw,2rem);font-size:clamp(1.5rem,6vw,2.4rem)}
+.diyas span{animation:flicker 1.6s ease-in-out infinite}
+.diyas span:nth-child(2){animation-delay:-.4s}.diyas span:nth-child(3){animation-delay:-.9s}.diyas span:nth-child(4){animation-delay:-.2s}.diyas span:nth-child(5){animation-delay:-1.2s}
+.btn,.chip{font:inherit;cursor:pointer;color:#2a0716;background:linear-gradient(180deg,#ffe27a,#ffb000);border:0;border-radius:999px;padding:.7rem 1.1rem;text-decoration:none;font-weight:600;display:inline-block;text-align:center;box-shadow:0 4px 14px rgba(255,140,0,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.chip{background:transparent;color:var(--cream);border:1px solid rgba(255,200,100,.5);box-shadow:none;padding:.5rem .9rem}
+.chip[aria-pressed=true]{background:#ffc93c;color:#2a0716}
+.send{max-width:560px;margin:0 auto;padding:2.5rem 1.2rem 4rem;text-align:center}
+.send h2{font-family:'Cinzel Decorative',Georgia,serif;font-size:clamp(1.3rem,5vw,2rem);color:#ffd36b;margin:0 0 1rem;text-shadow:0 0 14px rgba(255,150,0,.6)}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,200,100,.35);border-radius:18px;padding:1.2rem}
+.chips{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.8rem}
+input,textarea{width:100%;font:inherit;color:var(--cream);background:rgba(0,0,0,.35);border:1px solid rgba(255,200,100,.35);border-radius:12px;padding:.65rem .8rem}
+textarea{resize:vertical;min-height:9rem;margin-bottom:.8rem}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.6rem}
+.toast{position:fixed;left:50%;bottom:calc(1.5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#ffc93c;color:#2a0716;padding:.6rem 1.1rem;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes flicker{0%,100%{filter:drop-shadow(0 0 6px #ff9a00);transform:scale(1)}30%{filter:drop-shadow(0 0 16px #ffd23f) brightness(1.25);transform:scale(1.07)}60%{filter:drop-shadow(0 0 9px #ff7a00);transform:scale(.97)}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(.35em) scale(.8);filter:brightness(2.6) blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes glowin{from{opacity:0;transform:scale(1.3);filter:brightness(3.5) blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes shimmer{0%{background-position:100% 0,0 0}40%,100%{background-position:0 0,0 0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,176,0,.5)) drop-shadow(0 0 28px rgba(255,110,0,.35))}50%{filter:drop-shadow(0 0 18px rgba(255,200,40,.85)) drop-shadow(0 0 54px rgba(255,120,0,.6))}}
+@keyframes halo{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.06)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes twinkle{0%,100%{opacity:.15;transform:translate(-50%,-50%) scale(.5) rotate(0)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(45deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<section class="hero" id="hero">
+  <canvas id="fw" aria-hidden="true"></canvas>
+  <p class="kicker">शुभ दीपावली · Shubh Deepavali</p>
+  <div class="title-wrap" id="tw">
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="halo"></div>
+    <div class="float">
+      <h1 aria-label="Happy Diwali!">
+        <div class="row" aria-hidden="true"><span class="emo">✨</span><span class="word happy" data-t="HAPPY" style="--d:.6s"></span></div>
+        <div class="row" aria-hidden="true"><span class="word diwali" data-t="DIWALI!" style="--d:1.9s"></span><span class="emo b">🪔</span></div>
+      </h1>
+    </div>
+  </div>
+  <p class="tag">“May Your Life Shine With Happiness, Prosperity &amp; Love.”</p>
+  <svg class="rangoli" id="rg" viewBox="-105 -105 210 210" role="img" aria-label="Animated rangoli">
+    <defs><radialGradient id="cg"><stop offset="0" stop-color="#fff6c2"/><stop offset="1" stop-color="#ff9a00"/></radialGradient></defs>
+    <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="90s" repeatCount="indefinite"/><g id="r0"></g></g>
+    <g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="70s" repeatCount="indefinite"/><g id="r1"></g></g>
+    <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="50s" repeatCount="indefinite"/><g id="r2"></g></g>
+    <g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="40s" repeatCount="indefinite"/><g id="r3"></g></g>
+    <circle r="20" fill="url(#cg)" stroke="#fff0a8" stroke-width="1.5"><animate attributeName="r" values="19;23;19" dur="3s" repeatCount="indefinite"/></circle>
+    <polygon id="st" fill="#7a1236"/>
+  </svg>
+  <p class="wish" id="wish"></p>
+  <div class="diyas" aria-hidden="true"><span>🪔</span><span>🪔</span><span>🪔</span><span>🪔</span><span>🪔</span></div>
+  <button class="btn" id="go" type="button">Send wishes 💌</button>
+</section>
+<section class="send" id="send">
+  <h2>Send Diwali Wishes</h2>
+  <div class="card">
+    <div class="chips" id="chips"><button class="chip" aria-pressed="true" data-k="family">Family 👪</button><button class="chip" aria-pressed="false" data-k="friends">Friends 🎉</button><button class="chip" aria-pressed="false" data-k="formal">Colleagues 🤝</button></div>
+    <div class="f"><input id="to" placeholder="To (name)" autocomplete="off"><input id="from" placeholder="From (your name)" autocomplete="off"></div>
+    <textarea id="msg" aria-label="Your message"></textarea>
+    <div class="btns">
+      <a class="btn" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn" id="tg" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn" id="sms" target="_blank" rel="noopener">SMS</a>
+      <a class="btn" id="em" target="_blank" rel="noopener">Email</a>
+      <button class="btn" id="cp" type="button">Copy</button>
+      <button class="btn" id="sh" type="button">Share…</button>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* heading letters */
+document.querySelectorAll('.word').forEach(w=>{
+  w.dataset.t.split('').forEach((ch,i)=>{
+    const s=document.createElement('span');s.className='l';s.dataset.l=ch;s.style.setProperty('--i',i);
+    const f=document.createElement('i');f.textContent=ch;s.appendChild(f);w.appendChild(s);
+  });
+});
+
+/* twinkling stars around the heading */
+const tw=document.getElementById('tw');
+for(let i=0;i<16;i++){
+  const a=i/16*6.283+Math.random()*.4,s=document.createElement('span');
+  s.className='star';s.textContent=i%3?'✦':'✧';
+  s.style.left=(50+Math.cos(a)*(50+Math.random()*10))+'%';
+  s.style.top=(50+Math.sin(a)*(52+Math.random()*14))+'%';
+  s.style.fontSize=(10+Math.random()*16)+'px';
+  s.style.animationDelay=(Math.random()*3)+'s';
+  s.style.animationDuration=(1.6+Math.random()*2)+'s';
+  tw.appendChild(s);
+}
+
+/* sparkle particles */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+let W=0,H=0,ps=[];
+function size(){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  const n=W<500?45:85;ps=[];for(let i=0;i<n;i++){const p=mk();p.life=Math.random()*p.max;ps.push(p);}
+}
+function mk(){
+  const a=Math.random()*6.283,k=.25+Math.random()*.75;
+  return{x:W/2+Math.cos(a)*W*.5*k,y:H/2+Math.sin(a)*H*.5*k,vx:(Math.random()-.5)*.25,vy:-.1-Math.random()*.35,
+    r:.8+Math.random()*2.2,life:0,max:120+Math.random()*180,star:Math.random()<.3,h:[45,38,30,50][Math.random()*4|0]};
+}
+function draw(){
+  cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+  for(const p of ps){
+    p.life++;p.x+=p.vx;p.y+=p.vy;
+    if(p.life>p.max)Object.assign(p,mk());
+    const al=Math.sin(Math.PI*p.life/p.max);
+    cx.fillStyle=`hsla(${p.h},100%,65%,${al*.9})`;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();
+    cx.fillStyle=`hsla(${p.h},100%,60%,${al*.18})`;
+    cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.283);cx.fill();
+    if(p.star){cx.strokeStyle=`hsla(${p.h},100%,85%,${al*.8})`;cx.lineWidth=.8;
+      cx.beginPath();cx.moveTo(p.x-p.r*4,p.y);cx.lineTo(p.x+p.r*4,p.y);cx.moveTo(p.x,p.y-p.r*4);cx.lineTo(p.x,p.y+p.r*4);cx.stroke();}
+  }
+  if(!rm)requestAnimationFrame(draw);
+}
+new ResizeObserver(size).observe(tw);size();draw();
+
+/* rangoli */
+function petals(n,d,fills){let s='';for(let i=0;i<n;i++)s+=`<path d="${d}" transform="rotate(${i*360/n})" fill="${fills[i%fills.length]}" stroke="#ffd36b" stroke-width="1.2"/>`;return s;}
+function ring(n,r,rad,fills){let s='';for(let i=0;i<n;i++){const a=i/n*6.283;s+=`<circle cx="${(Math.cos(a)*r).toFixed(2)}" cy="${(Math.sin(a)*r).toFixed(2)}" r="${rad}" fill="${fills[i%fills.length]}"/>`;}return s;}
+document.getElementById('r0').innerHTML=ring(36,100,2.3,['#ffd23f','#ff5fa2']);
+document.getElementById('r1').innerHTML=petals(16,'M0,-96 C16,-82 16,-62 0,-50 C-16,-62 -16,-82 0,-96Z',['#e91e63','#ff7a00']);
+document.getElementById('r2').innerHTML=petals(12,'M0,-68 C12,-58 12,-42 0,-30 C-12,-42 -12,-58 0,-68Z',['#00b3a4','#ffd23f']);
+document.getElementById('r3').innerHTML=ring(8,34,3.6,['#ff5fa2','#fff0a8']);
+let pts='';for(let i=0;i<16;i++){const a=i/16*6.283-1.5708,r=i%2?7:17;pts+=(Math.cos(a)*r).toFixed(2)+','+(Math.sin(a)*r).toFixed(2)+' ';}
+document.getElementById('st').setAttribute('points',pts);
+if(rm)document.getElementById('rg').pauseAnimations();
+
+/* rotating wishes */
+const wishes=['Wishing you light, laughter & lots of sweets 🍬','May Goddess Lakshmi bless your home with prosperity 🙏','Let every diya light a new hope in your heart ✨','Sweet moments, bright smiles, endless joy 🎆','Shubh Deepavali! Celebrate with those you love 💛'];
+const wEl=document.getElementById('wish');let wi=0;
+function showWish(){wEl.classList.add('out');setTimeout(()=>{wEl.textContent=wishes[wi++%wishes.length];wEl.classList.remove('out');},rm?0:600);}
+setTimeout(()=>{showWish();if(!rm)setInterval(showWish,4200);},rm?0:3400);
+
+/* fireworks: auto + tap anywhere on the hero */
+const fw=document.getElementById('fw'),f2=fw.getContext('2d'),hero=document.getElementById('hero');
+let FW=0,FH=0,sp=[];
+function fsize(){const r=hero.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);FW=r.width;FH=r.height;fw.width=FW*d;fw.height=FH*d;f2.setTransform(d,0,0,d,0,0);}
+function burst(x,y){const h=[45,330,20,170,55][Math.random()*5|0],n=34+(Math.random()*20|0);
+  for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.2,v=1.5+Math.random()*2.6;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:55+Math.random()*30,h:h+Math.random()*20});}}
+function fstep(){f2.clearRect(0,0,FW,FH);f2.globalCompositeOperation='lighter';sp=sp.filter(p=>p.l<p.m);
+  for(const p of sp){p.l++;p.vx*=.98;p.vy=p.vy*.98+.04;p.x+=p.vx;p.y+=p.vy;const al=1-p.l/p.m;f2.fillStyle=`hsla(${p.h},100%,62%,${al})`;f2.beginPath();f2.arc(p.x,p.y,1.8*al+.4,0,6.283);f2.fill();}
+  requestAnimationFrame(fstep);}
+new ResizeObserver(fsize).observe(hero);fsize();
+hero.addEventListener('pointerdown',e=>{if(e.target.closest('button,a,input'))return;const r=hero.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top);});
+if(!rm){fstep();setTimeout(function auto(){burst(FW*(.15+Math.random()*.7),FH*(.1+Math.random()*.4));setTimeout(auto,1800+Math.random()*1800);},2500);}
+
+/* share */
+const $=id=>document.getElementById(id),url=location.href.split('#')[0];
+const tpl={
+  family:t=>`🪔 Happy Diwali${t}! 🪔\nMay Goddess Lakshmi bless our family with health, happiness & prosperity. Sending you all my love and a big box of sweets! 🍬`,
+  friends:t=>`✨ Happy Diwali${t}! ✨\nWishing you sparkling lights, endless laughter and way too many sweets. Let’s celebrate soon! 🎆`,
+  formal:t=>`Warm Diwali greetings${t}. May the festival of lights bring you and your family joy, success and prosperity in the year ahead. 🪔`
+};
+let kind='family';
+function links(){const m=encodeURIComponent($('msg').value),b=encodeURIComponent($('msg').value.replace(url,'').trim());
+  $('wa').href='https://wa.me/?text='+m;$('tg').href='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+b;
+  $('sms').href='sms:?&body='+m;$('em').href='mailto:?subject='+encodeURIComponent('Happy Diwali! 🪔')+'&body='+m;}
+function build(){const t=$('to').value.trim(),f=$('from').value.trim();
+  $('msg').value=tpl[kind](t?', '+t:'')+(f?`\n\n— ${f}`:'')+`\n\n${url}`;links();}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.dataset.k;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));build();});
+['to','from'].forEach(id=>$(id).addEventListener('input',build));
+$('msg').addEventListener('input',links);
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2000);}
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);}catch(_){$('msg').select();document.execCommand('copy');}toast('Message copied! 📋');};
+$('sh').onclick=async()=>{try{if(!navigator.share)throw 0;await navigator.share({title:'Happy Diwali!',text:$('msg').value.replace(url,'').trim(),url});}catch(e){if(e&&e.name==='AbortError')return;$('cp').click();}};
+$('go').onclick=()=>$('send').scrollIntoView({behavior:rm?'auto':'smooth'});
+build();
+</script>
+<audio id="song" src="/aaj-unse-milna-hai.mp3" loop preload="auto"></audio>
+<button id="musicBtn" aria-label="Play song" style="position:fixed;top:14px;right:14px;z-index:9999;border:1px solid rgba(255,215,0,.5);background:rgba(20,5,12,.6);backdrop-filter:blur(8px);color:#ffd700;border-radius:999px;padding:10px 16px;font:600 14px sans-serif;cursor:pointer">🎵 Aaj Unse Milna Hai</button>
+<script>(function(){var a=document.getElementById('song'),b=document.getElementById('musicBtn');function u(){b.textContent=a.paused?'🎵 Play: Aaj Unse Milna Hai':'🔊 Pause song';}b.onclick=function(e){e.stopPropagation();a.paused?a.play().catch(function(){alert('Song file not added yet');}):a.pause();};a.onplay=a.onpause=u;document.addEventListener('pointerdown',function f(){a.play().catch(function(){});document.removeEventListener('pointerdown',f);},{once:true});u();})();</script>
+</body>
+</html>
