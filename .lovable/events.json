@@ -1,6 +1,19 @@
 {
   "schema_version": 1,
   "events": {
+    "project.song_paused": {
+      "event_schema_version": 1,
+      "description": "A visitor pauses the background song using the player; automatic pauses during file replacement are excluded.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
     "project.song_started": {
       "event_schema_version": 1,
       "description": "Audio begins playing successfully, including resumes, excluding buffering recovery and automatic loops.",
