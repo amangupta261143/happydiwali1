@@ -28,6 +28,3 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-
-- The standalone Diwali page's MP3 player uses a browser module and session-only object URLs, so selected audio stays on the visitor's device and is not published or stored.
-- Music analytics call the injected event pipeline in existing playback handlers; the same-origin greeting iframe resolves that pipeline from its host to retain visit attribution without a second SDK.
